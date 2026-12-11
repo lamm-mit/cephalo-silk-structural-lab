@@ -1,0 +1,25 @@
+{
+  "studio_source_commit": "9f605d65e393359508f49cb9f1bc81f0a7258f1e",
+  "node": "v26.3.0",
+  "archived_states": 141,
+  "camber_target_mm": 16.363849240112582,
+  "camber_tolerance_mm": 0.01,
+  "matched_prestress_MPa": 38.901720609227866,
+  "calibration_trials": [
+    {
+      "prestress_MPa": 39.396327951224656,
+      "error_mm": 0.20121214299557266
+    },
+    {
+      "prestress_MPa": 38.901720609227866,
+      "error_mm": 0.002221832351061437
+    }
+  ],
+  "calibration_bracket_MPa": [
+    20,
+    80
+  ],
+  "independent_process_per_state": true,
+  "wind_force_MN": 6.24,
+  "gravity_force_MN": 79.832
+}
