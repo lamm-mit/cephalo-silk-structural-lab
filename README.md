@@ -53,6 +53,8 @@ The [GitHub repository](https://github.com/lamm-mit/cephalo-silk-structural-lab)
 
 Download the versioned [Research Data v1](https://github.com/lamm-mit/cephalo-silk-structural-lab/releases/download/research-viewer-minimal-v1/cephalo-silk-research-data-minimal-v1.zip).
 
+Manuscript Figure 9 shows how bridge cables engage under pressure, how tower drift depends on wind direction, and how the load footprint changes tension in the pavilion roof. [Figure 9 (PDF)](studies/load-paths/figures/load_paths.pdf) · [Scripts, data, and reproduction instructions](studies/load-paths/) · [Versioned download](https://github.com/lamm-mit/cephalo-silk-structural-lab/releases/tag/figure-9-load-paths-v1)
+
 For model assumptions, numerical verification, and data organization, see [Scientific Scope](public/research/SCIENTIFIC_SCOPE.md), [Data and Reproducibility](docs/research/REPRODUCIBILITY.md), and [Verification Coverage](docs/research/VERIFICATION.md). The studies use idealized structural models with explicitly documented loading, support, and analysis assumptions.
 
 ## Citation

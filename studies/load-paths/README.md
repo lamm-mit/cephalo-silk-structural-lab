@@ -2,6 +2,8 @@
 
 This study generates manuscript Figure 9 with the three production solvers from the 3D Structural Studio. It compares cable recruitment and deck compliance in two bridge interpretations, tests orthogonal wind superposition in Loop Towers, and locates first loss of net tension for two Pavilion load footprints.
 
+[Figure 9 (PDF)](figures/load_paths.pdf) · [Preview (PNG)](figures/load_paths.png) · [Numerical tables and solver records](data/)
+
 ## Reproduce the figure
 
 Run the following commands from this directory. The solver sweep and data reduction use Node.js and the Python standard library. The recorded sweep used Node.js 26.3.0. The plotting script declares its Matplotlib and NumPy dependencies for uv.

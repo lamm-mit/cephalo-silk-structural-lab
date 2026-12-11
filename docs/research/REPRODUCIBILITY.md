@@ -10,6 +10,7 @@
 | `public/research/file-index.json` | SHA-256 and byte length for each distributed research file |
 | `research-data/distribution.json` | Mapping from scientific paths to website or archive storage |
 | `research-data/release-manifest.json` | Data archive identity and complete file inventory |
+| [studies/load-paths/](../../studies/load-paths/) | Figure 9 scripts, 141 solver records, numerical tables, and the final PDF and PNG |
 
 Scientific models, results and standalone assets retain their original bytes. `display-tables.json` parses existing CSV records for display. `asset-pairs.json` groups distributed schematics. `SCIENTIFIC_SCOPE.md` summarizes the studies; `provenance.json` identifies its source records by hash. Original identifiers in provenance records do not imply that every referenced source is distributed here. Historical source documentation, including the protected root `ASSUMPTIONS.md`, describes its original model version. Use each active case model and each archived response's model/load/formulation scope when interpreting results.
 
@@ -31,6 +32,8 @@ The 102 protected application files are checked against their recorded hashes. T
 ## Downloads
 
 The repository and data filenames retain their historical identifiers. The archive is named `cephalo-silk-research-data-minimal-v1.zip`. Its current size and SHA-256 are recorded in the release manifest. Download [Research Data v1](https://github.com/lamm-mit/cephalo-silk-structural-lab/releases/download/research-viewer-minimal-v1/cephalo-silk-research-data-minimal-v1.zip). The Studio also provides a direct link to this archive.
+
+The [Figure 9 release](https://github.com/lamm-mit/cephalo-silk-structural-lab/releases/tag/figure-9-load-paths-v1) contains the scripts, native solvers, model inputs, archived results, plots, and a SHA-256 checksum. After extracting the ZIP, follow the instructions in `studies/load-paths/README.md`.
 
 A complete repository checkout includes the files needed for packaging. The lightweight website source ZIP can be supplemented from the research-data ZIP: copy its archive-tier entries to the `source` locations declared in `distribution.json`, then verify them against the manifest.
 

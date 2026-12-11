@@ -45,6 +45,14 @@ def match_camber(target, original):
 
 
 def main():
+    # ZIP distributions carry the archived solver revision in the run metadata.
+    run_path = DATA / "run.json"
+    if (ROOT / ".git").exists():
+        source_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    elif run_path.is_file():
+        source_revision = json.loads(run_path.read_text()).get("studio_source_commit")
+    else:
+        source_revision = None
     DATA.mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
         h0_job = pool.submit(solve, "h0", 0)
@@ -91,14 +99,14 @@ def main():
             f.write(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
     tmp.replace(DATA / "fields.jsonl.gz")
     meta = {
-        "studio_source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "studio_source_commit": source_revision,
         "node": subprocess.check_output(["node", "--version"], text=True).strip(),
         "archived_states": len(results), "camber_target_mm": midspan_rise_mm(h3),
         "camber_tolerance_mm": 0.01, "matched_prestress_MPa": sigma, "calibration_trials": attempts,
         "calibration_bracket_MPa": [20, 80], "independent_process_per_state": True,
         "wind_force_MN": 6.24, "gravity_force_MN": 79.832,
     }
-    (DATA / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
+    run_path.write_text(json.dumps(meta, indent=2) + "\n")
     print(f"Wrote {len(results)} equilibrium states", flush=True)
 
 
