@@ -151,7 +151,7 @@ export async function makeBlenderPackage({caseId,model,result,parameters={},view
   if(String.fromCharCode(...bytes.subarray(0,4))!=='glTF')throw Error('Invalid GLB signature');
   const scriptResponse=await fetch(scriptUrl);if(!scriptResponse.ok)throw Error('Blender setup script unavailable: '+scriptResponse.status);
   const script=await scriptResponse.text();
-  const metadata={schema:'cephalo-silk/blender-package/1.1',exporter_version:EXPORT_VERSION,case_id:caseId,case_name:M[caseId],source_repo:'https://github.com/wlululu/cephalo-silk-structural-lab',source_commit:sourceCommit,
+  const metadata={schema:'cephalo-silk/blender-package/1.1',exporter_version:EXPORT_VERSION,case_id:caseId,case_name:M[caseId],source_repo:'https://github.com/lamm-mit/cephalo-silk-structural-lab',source_commit:sourceCommit,
     scientific_baseline:'b6eeff872ccd62ddab8563cd2de6dcaf3a749340',units:model.units??{length:'m'},axes:model.axes??'Y up',coordinate_mapping:'unchanged; right-handed, Y up; Blender glTF importer handles axes',
     export_type:glb?'existing canonical Bridge renderer geometry GLB':'member-endpoint analytical geometry as triangulated GLB; render layers separately archived',
     state:{parameters,view,modified:Object.entries(parameters).some(([k,v])=>k in BASE_PARAMETERS[caseId]&&BASE_PARAMETERS[caseId][k]!==v)},

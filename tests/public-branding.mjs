@@ -14,7 +14,7 @@ const module={exports:{}};
 new Function('require','module','exports',js)(createRequire(import.meta.url),module,module.exports);
 const Data=module.exports.default;
 const render=release=>renderToStaticMarkup(React.createElement(Data,{release,scopeUrl:'/repo/research/SCIENTIFIC_SCOPE.md'}));
-const url='https://github.com/wlululu/cephalo-silk-structural-lab/releases/download/example/data.zip';
+const url='https://github.com/lamm-mit/cephalo-silk-structural-lab/releases/download/example/data.zip';
 const cases=[
  {release:{status:'preparation_only',published_url:null},available:false},
  {release:{status:'preparation_only',published_url:url},available:false},
@@ -26,7 +26,7 @@ for(const c of cases){
  assert.equal(html.includes('Download research data'),c.available);
  assert.ok(!/not yet published|publication status|preparation status|role="status"/i.test(html));
  assert.equal(html.includes(`href="${url}"`),c.available);
- assert.ok(html.includes('href="https://github.com/wlululu/cephalo-silk-structural-lab"'));
+ assert.ok(html.includes('href="https://github.com/lamm-mit/cephalo-silk-structural-lab"'));
  assert.ok(html.includes('Research Data &amp; Source Code'));
  assert.ok(html.includes('/repo/research/SCIENTIFIC_SCOPE.md'));
  assert.ok(!/SHA-256|checksum|file-index|indexed files|Browse frozen|Filter downloads/.test(html));
@@ -45,7 +45,7 @@ for(const p of ['README.md','shared/Platform.tsx'])assert.ok(read(p).includes('F
 for(const c of ['loop-towers','pavilion']) assert.ok(read(`public/cases/${c}/entry.js`).includes('3D Structural Studio'));
 const release=JSON.parse(read('public/research/release-location.json'));
 assert.equal(release.status,'published');
-assert.equal(release.published_url,"https://github.com/wlululu/cephalo-silk-structural-lab/releases/download/research-viewer-minimal-v1/cephalo-silk-research-data-minimal-v1.zip");
+assert.equal(release.published_url,"https://github.com/lamm-mit/cephalo-silk-structural-lab/releases/download/research-viewer-minimal-v1/cephalo-silk-research-data-minimal-v1.zip");
 assert.ok(render(release).includes('Download research data'));
 assert.ok(!render(release).includes('not yet published'));
 assert.ok(viewer.includes('<h1>Structural Models &amp; Mechanics</h1>'));

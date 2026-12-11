@@ -27,7 +27,7 @@ const viewer=fs.readFileSync(path.join(root,'research/ResearchViewer.tsx'),'utf8
 for(const m of viewer.matchAll(/"(S_[A-Za-z0-9_]+)"/g))assert.equal(distribution.files['phase2_scientific_assets_v1/schematics/'+m[1]+'.svg'].tier,'website',m[1]);
 assert.ok(!viewer.includes('href="#research-archive-download"'),'Anchors must not change the case hash route');
 if(location.status==='preparation_only')assert.equal(location.published_url,null,'Do not advertise an unpublished URL');
-else {assert.equal(location.status,'published');assert.ok(/^https:\/\/github\.com\/wlululu\/cephalo-silk-structural-lab\/releases\/download\/[A-Za-z0-9._-]+\/cephalo-silk-research-data-minimal-v1\.zip$/.test(location.published_url));}
+else {assert.equal(location.status,'published');assert.ok(/^https:\/\/github\.com\/lamm-mit\/cephalo-silk-structural-lab\/releases\/download\/[A-Za-z0-9._-]+\/cephalo-silk-research-data-minimal-v1\.zip$/.test(location.published_url));}
 for(const p of ['research/GeometryView.tsx','research/CanvasProjection.ts','research/archive.mjs']){
  // Distribution changes must not introduce execution of old kernels.
  assert.ok(!/from\s+['"][^'"]*(solver|hybrid|frame-element|BridgeCase)/.test(fs.readFileSync(path.join(root,p),'utf8')),p);
